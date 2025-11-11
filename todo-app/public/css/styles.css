@@ -1,0 +1,116 @@
+/* Basic layout and form styles for the todo app */
+:root{
+  --bg:#f6f8fa;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --danger:#dc2626;
+}
+*{box-sizing:border-box}
+body{
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:linear-gradient(180deg, var(--bg), #eef2ff 60%);
+  margin:0;padding:24px;color:#111827;
+}
+.container{
+  max-width:900px;margin:0 auto;background:transparent;padding:8px;
+}
+.card{
+  background:var(--card);border-radius:10px;padding:20px;box-shadow:0 6px 18px rgba(15,23,42,0.06);margin-bottom:16px;
+}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h2{margin:0 0 8px 0}
+a.button{background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none}
+form input[type=text], form input[type=password]{padding:8px;border:1px solid #e5e7eb;border-radius:6px;width:100%;margin-bottom:8px}
+form button{background:var(--accent);color:#fff;padding:8px 12px;border:none;border-radius:6px;cursor:pointer}
+form .secondary{background:transparent;color:var(--accent);border:1px solid #c7d2fe}
+
+/* Task list */
+ul.tasks{list-style:none;padding:0;margin:0}
+ul.tasks li{display:flex;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid #f3f4f6}
+.task-left{display:flex;gap:12px;align-items:center}
+.task-title{font-weight:600}
+.task-status{font-size:12px;color:var(--muted);padding:4px 8px;border-radius:999px;background:#f3f4f6}
+.task-actions button{margin-left:8px}
+
+.completed .task-title{text-decoration:line-through;color:#6b7280}
+
+/* Small toast */
+.toast{position:fixed;right:20px;bottom:20px;background:#111827;color:#fff;padding:10px 14px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.12);opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media (max-width:600px){
+  body{padding:12px}
+}
+
+/* Basic reset and layout */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f2f4f7;
+  color: #333;
+}
+
+header, main, footer {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h2 {
+  color: #1f2937;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+/* Forms */
+form input[type="text"],
+form input[type="password"] {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  width: 260px;
+}
+
+button {
+  background: #2563eb;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover { background: #1d4ed8; }
+
+/* Dashboard task list */
+ul { list-style: none; padding-left: 0; }
+li {
+  background: #fff;
+  border: 1px solid #e6eef8;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-left { display: flex; gap: 12px; align-items: center; }
+.task-title { font-weight: 600; }
+.task-actions form { display: inline-block; margin-left: 6px; }
+
+.status-completed { color: #10b981; }
+.status-pending { color: #f59e0b; }
+
+/* Small screens */
+@media (max-width: 480px) {
+  form input[type="text"], form input[type="password"] { width: 100%; }
+  li { flex-direction: column; align-items: flex-start; }
+}

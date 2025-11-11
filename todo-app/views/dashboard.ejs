@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <h2>Welcome, <%= username %>!</h2>
+        <div>
+          <a class="button" href="/logout">Logout</a>
+        </div>
+      </header>
+
+      <section class="card">
+        <h3>Add Task</h3>
+        <form method="POST" action="/add-task">
+          <input type="text" name="title" placeholder="Task title" required>
+          <button type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3>Your Tasks</h3>
+        <ul class="tasks">
+          <% tasks.forEach(task => { %>
+            <li class="<%= task.status === 'Completed' ? 'completed' : '' %>">
+              <div class="task-left">
+                <div class="task-title"><%= task.title %></div>
+                <div class="task-status"><%= task.status %></div>
+              </div>
+              <div class="task-actions">
+                <form style="display:inline" method="POST" action="/update-task/<%= task.id %>">
+                  <button type="submit">Toggle</button>
+                </form>
+                <form style="display:inline" method="POST" action="/delete-task/<%= task.id %>">
+                  <button type="submit">Delete</button>
+                </form>
+              </div>
+            </li>
+          <% }) %>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
